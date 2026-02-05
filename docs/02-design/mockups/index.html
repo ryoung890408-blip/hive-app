@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hive - UI Mockups</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #0a0a0a;
+    color: #fafafa;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 24px;
+  }
+
+  /* Header */
+  .page-header {
+    text-align: center;
+    margin-bottom: 32px;
+    max-width: 600px;
+  }
+  .page-header h1 {
+    font-size: 32px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #f59e0b, #f97316, #ef4444);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+  .page-header p {
+    color: #737373;
+    font-size: 14px;
+  }
+
+  /* Screen Navigation */
+  .screen-nav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 32px;
+    max-width: 800px;
+  }
+  .screen-nav button {
+    padding: 8px 16px;
+    border: 1px solid #262626;
+    background: #171717;
+    color: #a3a3a3;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+  .screen-nav button:hover {
+    border-color: #404040;
+    color: #fafafa;
+  }
+  .screen-nav button.active {
+    background: linear-gradient(135deg, #f59e0b, #f97316);
+    border-color: transparent;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  /* Phone Frame */
+  .phone-container {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .phone-frame {
+    width: 375px;
+    height: 812px;
+    background: #111111;
+    border-radius: 40px;
+    border: 3px solid #262626;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+    display: none;
+    flex-direction: column;
+  }
+  .phone-frame.active {
+    display: flex;
+  }
+
+  /* Status Bar */
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 24px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .status-bar .time { font-size: 14px; font-weight: 700; }
+  .status-icons { display: flex; gap: 6px; align-items: center; }
+  .status-icons svg { width: 16px; height: 16px; fill: #fafafa; }
+
+  /* Notch */
+  .notch {
+    width: 160px;
+    height: 34px;
+    background: #000;
+    border-radius: 0 0 20px 20px;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+  }
+
+  /* Screen Content */
+  .screen-content {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 80px;
+  }
+  .screen-content::-webkit-scrollbar { display: none; }
+
+  /* Tab Bar */
+  .tab-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(17,17,17,0.95);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid #1f1f1f;
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 0 28px;
+    z-index: 5;
+  }
+  .tab-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-item svg { width: 24px; height: 24px; stroke: #525252; fill: none; stroke-width: 1.8; }
+  .tab-item span { font-size: 10px; color: #525252; font-weight: 500; }
+  .tab-item.active svg { stroke: #f59e0b; }
+  .tab-item.active span { color: #f59e0b; }
+  .tab-item.create-tab {
+    background: linear-gradient(135deg, #f59e0b, #f97316);
+    width: 44px; height: 44px;
+    border-radius: 14px;
+    justify-content: center;
+    margin-top: -8px;
+  }
+  .tab-item.create-tab svg { stroke: #fff; width: 22px; height: 22px; }
+
+  /* === SCREEN: LOGIN === */
+  .login-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+    height: 100%;
+  }
+  .login-logo {
+    width: 80px; height: 80px;
+    background: linear-gradient(135deg, #f59e0b, #f97316, #ef4444);
+    border-radius: 22px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+    font-size: 40px;
+  }
+  .login-title {
+    font-size: 28px; font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .login-subtitle {
+    color: #737373; font-size: 14px;
+    margin-bottom: 32px;
+  }
+  .input-field {
+    width: 100%;
+    padding: 14px 16px;
+    background: #1a1a1a;
+    border: 1px solid #262626;
+    border-radius: 12px;
+    color: #fafafa;
+    font-size: 15px;
+    margin-bottom: 12px;
+    outline: none;
+    font-family: inherit;
+  }
+  .input-field::placeholder { color: #525252; }
+  .input-field:focus { border-color: #f59e0b; }
+  .btn-primary {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #f59e0b, #f97316);
+    border: none;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    margin-top: 4px;
+    transition: opacity 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.9; }
+  .divider {
+    display: flex; align-items: center; gap: 12px;
+    width: 100%; margin: 20px 0;
+    color: #525252; font-size: 13px;
+  }
+  .divider::before, .divider::after {
+    content: ''; flex: 1; height: 1px; background: #262626;
+  }
+  .social-btns {
+    display: flex; gap: 12px; width: 100%;
+  }
+  .btn-social {
+    flex: 1; padding: 12px;
+    background: #1a1a1a;
+    border: 1px solid #262626;
+    border-radius: 12px;
+    color: #fafafa;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .login-footer {
+    margin-top: 24px;
+    font-size: 14px; color: #737373;
+  }
+  .login-footer a { color: #f59e0b; text-decoration: none; font-weight: 600; }
+
+  /* === SCREEN: HOME FEED === */
+  .feed-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 20px 12px;
+  }
+  .feed-header h1 {
+    font-size: 24px; font-weight: 800;
+    background: linear-gradient(135deg, #f59e0b, #f97316);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .feed-header-icons { display: flex; gap: 16px; }
+  .feed-header-icons svg { width: 22px; height: 22px; stroke: #a3a3a3; fill: none; stroke-width: 1.8; cursor: pointer; }
+
+  .hive-chips {
+    display: flex; gap: 8px;
+    padding: 0 20px 16px;
+    overflow-x: auto;
+  }
+  .hive-chips::-webkit-scrollbar { display: none; }
+  .hive-chip {
+    padding: 6px 14px;
+    background: #1a1a1a;
+    border: 1px solid #262626;
+    border-radius: 20px;
+    font-size: 13px;
+    color: #a3a3a3;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .hive-chip.active {
+    background: rgba(245,158,11,0.15);
+    border-color: #f59e0b;
+    color: #f59e0b;
+    font-weight: 600;
+  }
+
+  /* Post Card */
+  .post-card {
+    padding: 16px 20px;
+    border-bottom: 1px solid #1a1a1a;
+  }
+  .post-author {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 10px;
+  }
+  .avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .avatar-placeholder {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 16px;
+    flex-shrink: 0;
+  }
+  .author-info { flex: 1; }
+  .author-name { font-size: 14px; font-weight: 700; }
+  .author-meta { font-size: 12px; color: #525252; display: flex; align-items: center; gap: 4px; }
+  .hive-tag {
+    font-size: 11px;
+    background: rgba(245,158,11,0.12);
+    color: #f59e0b;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+  .post-text {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #d4d4d4;
+    margin-bottom: 12px;
+  }
+  .post-image {
+    width: 100%;
+    height: 200px;
+    border-radius: 12px;
+    object-fit: cover;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: center;
+    color: #404040; font-size: 13px;
+  }
+  .post-actions {
+    display: flex; gap: 20px;
+  }
+  .post-action {
+    display: flex; align-items: center; gap: 6px;
+    color: #525252; font-size: 13px;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .post-action svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+  .post-action.liked { color: #ef4444; }
+  .post-action.liked svg { fill: #ef4444; stroke: #ef4444; }
+
+  /* === SCREEN: EXPLORE === */
+  .explore-header {
+    padding: 8px 20px 12px;
+  }
+  .explore-header h1 { font-size: 24px; font-weight: 800; }
+  .search-bar {
+    margin: 0 20px 16px;
+    padding: 12px 16px;
+    background: #1a1a1a;
+    border: 1px solid #262626;
+    border-radius: 12px;
+    display: flex; align-items: center; gap: 10px;
+    color: #525252; font-size: 14px;
+  }
+  .search-bar svg { width: 18px; height: 18px; stroke: #525252; fill: none; stroke-width: 2; }
+  .section-title {
+    padding: 0 20px;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .hive-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 0 20px;
+    margin-bottom: 24px;
+  }
+  .hive-card {
+    background: #1a1a1a;
+    border: 1px solid #262626;
+    border-radius: 16px;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .hive-card:hover { border-color: #404040; }
+  .hive-card-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+  .hive-card-name { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+  .hive-card-members { font-size: 12px; color: #525252; }
+  .trending-list { padding: 0 20px; }
+  .trending-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #1a1a1a;
+  }
+  .trending-rank {
+    font-size: 16px; font-weight: 800; color: #404040;
+    width: 24px; text-align: center;
+  }
+  .trending-info { flex: 1; }
+  .trending-name { font-size: 14px; font-weight: 600; }
+  .trending-posts { font-size: 12px; color: #525252; }
+  .btn-join {
+    padding: 6px 14px;
+    background: rgba(245,158,11,0.15);
+    border: none;
+    border-radius: 20px;
+    color: #f59e0b;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  /* === SCREEN: CREATE POST === */
+  .create-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 20px 12px;
+  }
+  .create-header .cancel { color: #737373; font-size: 15px; cursor: pointer; }
+  .create-header h1 { font-size: 17px; font-weight: 700; }
+  .btn-post {
+    padding: 8px 18px;
+    background: linear-gradient(135deg, #f59e0b, #f97316);
+    border: none;
+    border-radius: 20px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .create-body {
+    padding: 16px 20px;
+  }
+  .create-user {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 16px;
+  }
+  .hive-select {
+    padding: 6px 12px;
+    background: #1a1a1a;
+    border: 1px solid #262626;
+    border-radius: 20px;
+    font-size: 12px;
+    color: #f59e0b;
+    font-weight: 600;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .create-textarea {
+    width: 100%;
+    min-height: 160px;
+    background: transparent;
+    border: none;
+    color: #fafafa;
+    font-size: 16px;
+    line-height: 1.6;
+    resize: none;
+    outline: none;
+    font-family: inherit;
+  }
+  .create-textarea::placeholder { color: #404040; }
+  .create-toolbar {
+    display: flex; gap: 16px;
+    padding: 16px 20px;
+    border-top: 1px solid #1a1a1a;
+  }
+  .toolbar-btn {
+    width: 40px; height: 40px;
+    background: #1a1a1a;
+    border: 1px solid #262626;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+  .toolbar-btn svg { width: 20px; height: 20px; stroke: #737373; fill: none; stroke-width: 1.8; }
+
+  /* === SCREEN: HIVE DETAIL === */
+  .hive-banner {
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid #1a1a1a;
+  }
+  .hive-banner-icon {
+    width: 64px; height: 64px;
+    border-radius: 18px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 32px;
+    margin-bottom: 12px;
+  }
+  .hive-banner h2 { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+  .hive-banner p { font-size: 13px; color: #737373; margin-bottom: 12px; max-width: 280px; margin-left: auto; margin-right: auto; }
+  .hive-stats {
+    display: flex; justify-content: center; gap: 24px;
+    margin-bottom: 14px;
+  }
+  .hive-stat { text-align: center; }
+  .hive-stat-num { font-size: 16px; font-weight: 800; }
+  .hive-stat-label { font-size: 11px; color: #525252; }
+  .btn-joined {
+    padding: 8px 24px;
+    background: rgba(245,158,11,0.15);
+    border: 1px solid rgba(245,158,11,0.3);
+    border-radius: 20px;
+    color: #f59e0b;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .hive-tabs {
+    display: flex;
+    border-bottom: 1px solid #1a1a1a;
+  }
+  .hive-tab {
+    flex: 1;
+    padding: 12px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: #525252;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .hive-tab.active {
+    color: #f59e0b;
+    border-bottom-color: #f59e0b;
+  }
+
+  /* === SCREEN: PROFILE === */
+  .profile-header {
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid #1a1a1a;
+  }
+  .profile-avatar {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 32px; font-weight: 800;
+    margin-bottom: 12px;
+  }
+  .profile-header h2 { font-size: 20px; font-weight: 800; margin-bottom: 2px; }
+  .profile-handle { font-size: 14px; color: #525252; margin-bottom: 8px; }
+  .profile-bio { font-size: 13px; color: #a3a3a3; margin-bottom: 14px; max-width: 260px; margin-left: auto; margin-right: auto; }
+  .profile-stats {
+    display: flex; justify-content: center; gap: 32px;
+    margin-bottom: 14px;
+  }
+  .btn-edit-profile {
+    padding: 8px 24px;
+    background: transparent;
+    border: 1px solid #404040;
+    border-radius: 20px;
+    color: #fafafa;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .profile-hives-row {
+    display: flex; gap: 8px;
+    padding: 16px 20px;
+    overflow-x: auto;
+    border-bottom: 1px solid #1a1a1a;
+  }
+  .profile-hive-badge {
+    padding: 6px 12px;
+    background: #1a1a1a;
+    border: 1px solid #262626;
+    border-radius: 20px;
+    font-size: 12px;
+    color: #a3a3a3;
+    white-space: nowrap;
+    display: flex; align-items: center; gap: 4px;
+  }
+
+  /* === SCREEN: POST DETAIL === */
+  .post-detail-header {
+    display: flex;
+    align-items: center;
+    padding: 8px 20px 12px;
+    gap: 12px;
+  }
+  .post-detail-header svg { width: 22px; height: 22px; stroke: #fafafa; fill: none; stroke-width: 2; cursor: pointer; }
+  .post-detail-header h1 { font-size: 17px; font-weight: 700; }
+  .comment-section { padding: 0 20px; }
+  .comment-item {
+    display: flex; gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #1a1a1a;
+  }
+  .comment-avatar {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .comment-content { flex: 1; }
+  .comment-author { font-size: 13px; font-weight: 700; }
+  .comment-text { font-size: 13px; color: #d4d4d4; margin-top: 2px; line-height: 1.4; }
+  .comment-meta { font-size: 11px; color: #525252; margin-top: 4px; display: flex; gap: 12px; }
+  .comment-input-bar {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 20px 32px;
+    background: rgba(17,17,17,0.95);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid #1f1f1f;
+  }
+  .comment-input {
+    flex: 1;
+    padding: 10px 14px;
+    background: #1a1a1a;
+    border: 1px solid #262626;
+    border-radius: 20px;
+    color: #fafafa;
+    font-size: 14px;
+    outline: none;
+    font-family: inherit;
+  }
+  .comment-send {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, #f59e0b, #f97316);
+    border: none;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+  .comment-send svg { width: 16px; height: 16px; stroke: #fff; fill: none; stroke-width: 2; }
+
+  /* Side Panel - Design Specs */
+  .spec-panel {
+    max-width: 320px;
+    min-width: 280px;
+  }
+  .spec-panel h3 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #f59e0b;
+  }
+  .spec-section {
+    background: #171717;
+    border: 1px solid #262626;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .spec-section h4 {
+    font-size: 12px;
+    font-weight: 700;
+    color: #a3a3a3;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .color-row {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 8px;
+  }
+  .color-swatch {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    border: 1px solid #333;
+  }
+  .color-info { font-size: 12px; }
+  .color-name { font-weight: 600; }
+  .color-hex { color: #525252; }
+  .font-row {
+    margin-bottom: 8px;
+  }
+  .font-example { font-size: 13px; margin-bottom: 2px; }
+  .font-spec { font-size: 11px; color: #525252; }
+  .spacing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .spacing-item {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px;
+  }
+  .spacing-box {
+    background: rgba(245,158,11,0.15);
+    border: 1px solid rgba(245,158,11,0.3);
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 4px;
+    font-size: 10px; color: #f59e0b; font-weight: 700;
+  }
+
+  @media (max-width: 768px) {
+    .phone-container { flex-direction: column; align-items: center; }
+    .spec-panel { max-width: 375px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>Hive UI Mockups</h1>
+  <p>Interest-based community app - Interactive prototype</p>
+</div>
+
+<div class="screen-nav">
+  <button class="active" onclick="showScreen('login')">Login</button>
+  <button onclick="showScreen('home')">Home Feed</button>
+  <button onclick="showScreen('explore')">Explore</button>
+  <button onclick="showScreen('create')">Create Post</button>
+  <button onclick="showScreen('hive-detail')">Hive Detail</button>
+  <button onclick="showScreen('post-detail')">Post Detail</button>
+  <button onclick="showScreen('profile')">Profile</button>
+</div>
+
+<div class="phone-container">
+
+  <!-- ==================== LOGIN ==================== -->
+  <div class="phone-frame active" id="screen-login">
+    <div class="notch"></div>
+    <div class="status-bar">
+      <span class="time">9:41</span>
+      <div class="status-icons">
+        <svg viewBox="0 0 24 24"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3a4.24 4.24 0 00-6 0zm-4-4l2 2a7.07 7.07 0 0110 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M17 7H7V4h10m0-1H7a2 2 0 00-2 2v16a2 2 0 002 2h10a2 2 0 002-2V5a2 2 0 00-2-2z"/></svg>
+      </div>
+    </div>
+    <div class="screen-content">
+      <div class="login-screen">
+        <div class="login-logo">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <h1 class="login-title">Hive</h1>
+        <p class="login-subtitle">Find your community</p>
+
+        <input class="input-field" type="email" placeholder="Email address">
+        <input class="input-field" type="password" placeholder="Password">
+        <button class="btn-primary">Sign In</button>
+
+        <div class="divider">or continue with</div>
+
+        <div class="social-btns">
+          <button class="btn-social">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            Google
+          </button>
+          <button class="btn-social">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.32 2.32-2.22 4.45-3.74 4.25z"/></svg>
+            Apple
+          </button>
+        </div>
+
+        <p class="login-footer">Don't have an account? <a href="#">Sign Up</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== HOME FEED ==================== -->
+  <div class="phone-frame" id="screen-home">
+    <div class="notch"></div>
+    <div class="status-bar">
+      <span class="time">9:41</span>
+      <div class="status-icons">
+        <svg viewBox="0 0 24 24"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3a4.24 4.24 0 00-6 0zm-4-4l2 2a7.07 7.07 0 0110 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M17 7H7V4h10m0-1H7a2 2 0 00-2 2v16a2 2 0 002 2h10a2 2 0 002-2V5a2 2 0 00-2-2z"/></svg>
+      </div>
+    </div>
+    <div class="screen-content">
+      <div class="feed-header">
+        <h1>Hive</h1>
+        <div class="feed-header-icons">
+          <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </div>
+      </div>
+
+      <div class="hive-chips">
+        <span class="hive-chip active">All</span>
+        <span class="hive-chip">Photography</span>
+        <span class="hive-chip">Cooking</span>
+        <span class="hive-chip">Fitness</span>
+        <span class="hive-chip">Gaming</span>
+        <span class="hive-chip">Travel</span>
+      </div>
+
+      <!-- Post 1 -->
+      <div class="post-card">
+        <div class="post-author">
+          <div class="avatar-placeholder" style="background:linear-gradient(135deg,#6366f1,#8b5cf6);">A</div>
+          <div class="author-info">
+            <div class="author-name">Alex Kim</div>
+            <div class="author-meta"><span class="hive-tag">Photography</span> &middot; 2h ago</div>
+          </div>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#525252" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+        </div>
+        <p class="post-text">Golden hour at the coast today. Sometimes the best shots happen when you're not even trying.</p>
+        <div class="post-image" style="background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);">
+          <span>[ Sunset Coast Photo ]</span>
+        </div>
+        <div class="post-actions">
+          <span class="post-action liked">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            248
+          </span>
+          <span class="post-action">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            42
+          </span>
+          <span class="post-action">
+            <svg viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          </span>
+        </div>
+      </div>
+
+      <!-- Post 2 -->
+      <div class="post-card">
+        <div class="post-author">
+          <div class="avatar-placeholder" style="background:linear-gradient(135deg,#f59e0b,#ef4444);">M</div>
+          <div class="author-info">
+            <div class="author-name">Maya Chen</div>
+            <div class="author-meta"><span class="hive-tag">Cooking</span> &middot; 4h ago</div>
+          </div>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#525252" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+        </div>
+        <p class="post-text">Finally nailed the perfect sourdough! After 6 months of trying, the crumb is just right. Recipe in the comments below.</p>
+        <div class="post-image" style="background:linear-gradient(135deg,#2d1b00,#4a2c00,#6b3a00);">
+          <span>[ Sourdough Bread Photo ]</span>
+        </div>
+        <div class="post-actions">
+          <span class="post-action">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            186
+          </span>
+          <span class="post-action">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            67
+          </span>
+          <span class="post-action">
+            <svg viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          </span>
+        </div>
+      </div>
+
+      <!-- Post 3 -->
+      <div class="post-card">
+        <div class="post-author">
+          <div class="avatar-placeholder" style="background:linear-gradient(135deg,#10b981,#059669);">J</div>
+          <div class="author-info">
+            <div class="author-name">Jake Park</div>
+            <div class="author-meta"><span class="hive-tag">Fitness</span> &middot; 6h ago</div>
+          </div>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#525252" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+        </div>
+        <p class="post-text">Week 12 progress check! Consistency over intensity. Small daily wins lead to big results. Keep pushing!</p>
+        <div class="post-actions">
+          <span class="post-action">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            124
+          </span>
+          <span class="post-action">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            31
+          </span>
+          <span class="post-action">
+            <svg viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab Bar -->
+    <div class="tab-bar">
+      <div class="tab-item active">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span>
+      </div>
+      <div class="tab-item">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>Explore</span>
+      </div>
+      <div class="tab-item create-tab">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </div>
+      <div class="tab-item">
+        <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+        <span>Alerts</span>
+      </div>
+      <div class="tab-item">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Profile</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== EXPLORE ==================== -->
+  <div class="phone-frame" id="screen-explore">
+    <div class="notch"></div>
+    <div class="status-bar">
+      <span class="time">9:41</span>
+      <div class="status-icons">
+        <svg viewBox="0 0 24 24"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3a4.24 4.24 0 00-6 0zm-4-4l2 2a7.07 7.07 0 0110 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M17 7H7V4h10m0-1H7a2 2 0 00-2 2v16a2 2 0 002 2h10a2 2 0 002-2V5a2 2 0 00-2-2z"/></svg>
+      </div>
+    </div>
+    <div class="screen-content">
+      <div class="explore-header"><h1>Explore</h1></div>
+
+      <div class="search-bar">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Search Hives, people, topics...
+      </div>
+
+      <h3 class="section-title">Popular Hives</h3>
+      <div class="hive-grid">
+        <div class="hive-card">
+          <div class="hive-card-icon" style="background:linear-gradient(135deg,#6366f1,#8b5cf6);">📸</div>
+          <div class="hive-card-name">Photography</div>
+          <div class="hive-card-members">24.5K members</div>
+        </div>
+        <div class="hive-card">
+          <div class="hive-card-icon" style="background:linear-gradient(135deg,#f59e0b,#ef4444);">🍳</div>
+          <div class="hive-card-name">Cooking</div>
+          <div class="hive-card-members">18.2K members</div>
+        </div>
+        <div class="hive-card">
+          <div class="hive-card-icon" style="background:linear-gradient(135deg,#10b981,#059669);">💪</div>
+          <div class="hive-card-name">Fitness</div>
+          <div class="hive-card-members">31.7K members</div>
+        </div>
+        <div class="hive-card">
+          <div class="hive-card-icon" style="background:linear-gradient(135deg,#ec4899,#f43f5e);">🎨</div>
+          <div class="hive-card-name">Digital Art</div>
+          <div class="hive-card-members">12.8K members</div>
+        </div>
+      </div>
+
+      <h3 class="section-title">Trending</h3>
+      <div class="trending-list">
+        <div class="trending-item">
+          <span class="trending-rank">1</span>
+          <div class="trending-info">
+            <div class="trending-name">🎮 Gaming</div>
+            <div class="trending-posts">842 posts today</div>
+          </div>
+          <button class="btn-join">Join</button>
+        </div>
+        <div class="trending-item">
+          <span class="trending-rank">2</span>
+          <div class="trending-info">
+            <div class="trending-name">✈️ Travel</div>
+            <div class="trending-posts">631 posts today</div>
+          </div>
+          <button class="btn-join">Join</button>
+        </div>
+        <div class="trending-item">
+          <span class="trending-rank">3</span>
+          <div class="trending-info">
+            <div class="trending-name">📚 Book Club</div>
+            <div class="trending-posts">428 posts today</div>
+          </div>
+          <button class="btn-join">Join</button>
+        </div>
+        <div class="trending-item">
+          <span class="trending-rank">4</span>
+          <div class="trending-info">
+            <div class="trending-name">🎵 Music</div>
+            <div class="trending-posts">395 posts today</div>
+          </div>
+          <button class="btn-join">Join</button>
+        </div>
+        <div class="trending-item">
+          <span class="trending-rank">5</span>
+          <div class="trending-info">
+            <div class="trending-name">🌱 Gardening</div>
+            <div class="trending-posts">312 posts today</div>
+          </div>
+          <button class="btn-join">Join</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-bar">
+      <div class="tab-item">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span>
+      </div>
+      <div class="tab-item active">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>Explore</span>
+      </div>
+      <div class="tab-item create-tab">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </div>
+      <div class="tab-item">
+        <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+        <span>Alerts</span>
+      </div>
+      <div class="tab-item">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Profile</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CREATE POST ==================== -->
+  <div class="phone-frame" id="screen-create">
+    <div class="notch"></div>
+    <div class="status-bar">
+      <span class="time">9:41</span>
+      <div class="status-icons">
+        <svg viewBox="0 0 24 24"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3a4.24 4.24 0 00-6 0zm-4-4l2 2a7.07 7.07 0 0110 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M17 7H7V4h10m0-1H7a2 2 0 00-2 2v16a2 2 0 002 2h10a2 2 0 002-2V5a2 2 0 00-2-2z"/></svg>
+      </div>
+    </div>
+    <div class="screen-content">
+      <div class="create-header">
+        <span class="cancel">Cancel</span>
+        <h1>New Post</h1>
+        <button class="btn-post">Post</button>
+      </div>
+      <div class="create-body">
+        <div class="create-user">
+          <div class="avatar-placeholder" style="background:linear-gradient(135deg,#3b82f6,#6366f1);width:36px;height:36px;font-size:14px;">Y</div>
+          <div>
+            <div style="font-size:14px;font-weight:700;">You</div>
+          </div>
+          <div class="hive-select" style="margin-left:auto;">
+            📸 Photography
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <textarea class="create-textarea" placeholder="What's on your mind?"></textarea>
+      </div>
+      <div class="create-toolbar">
+        <div class="toolbar-btn">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+        <div class="toolbar-btn">
+          <svg viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 00-2 2v9a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+        </div>
+        <div class="toolbar-btn">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="toolbar-btn">
+          <svg viewBox="0 0 24 24"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== HIVE DETAIL ==================== -->
+  <div class="phone-frame" id="screen-hive-detail">
+    <div class="notch"></div>
+    <div class="status-bar">
+      <span class="time">9:41</span>
+      <div class="status-icons">
+        <svg viewBox="0 0 24 24"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3a4.24 4.24 0 00-6 0zm-4-4l2 2a7.07 7.07 0 0110 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M17 7H7V4h10m0-1H7a2 2 0 00-2 2v16a2 2 0 002 2h10a2 2 0 002-2V5a2 2 0 00-2-2z"/></svg>
+      </div>
+    </div>
+    <div class="screen-content">
+      <div class="hive-banner">
+        <div class="hive-banner-icon" style="background:linear-gradient(135deg,#6366f1,#8b5cf6);">📸</div>
+        <h2>Photography</h2>
+        <p>Share your shots, learn techniques, and connect with fellow photographers.</p>
+        <div class="hive-stats">
+          <div class="hive-stat"><div class="hive-stat-num">24.5K</div><div class="hive-stat-label">Members</div></div>
+          <div class="hive-stat"><div class="hive-stat-num">1.2K</div><div class="hive-stat-label">Posts/day</div></div>
+          <div class="hive-stat"><div class="hive-stat-num">#3</div><div class="hive-stat-label">Trending</div></div>
+        </div>
+        <button class="btn-joined">Joined ✓</button>
+      </div>
+
+      <div class="hive-tabs">
+        <div class="hive-tab active">Latest</div>
+        <div class="hive-tab">Popular</div>
+        <div class="hive-tab">Members</div>
+      </div>
+
+      <div class="post-card">
+        <div class="post-author">
+          <div class="avatar-placeholder" style="background:linear-gradient(135deg,#ec4899,#f43f5e);width:36px;height:36px;font-size:14px;">S</div>
+          <div class="author-info">
+            <div class="author-name">Sarah Lee</div>
+            <div class="author-meta">3h ago</div>
+          </div>
+        </div>
+        <p class="post-text">Night photography tip: Use a tripod and set your ISO to 1600-3200. Long exposure + wide aperture = stunning star trails.</p>
+        <div class="post-image" style="background:linear-gradient(135deg,#0c0c1d,#1a1a3e,#0d0d2b);">
+          <span>[ Night Sky Photo ]</span>
+        </div>
+        <div class="post-actions">
+          <span class="post-action liked">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            312
+          </span>
+          <span class="post-action">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            58
+          </span>
+          <span class="post-action">
+            <svg viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          </span>
+        </div>
+      </div>
+
+      <div class="post-card">
+        <div class="post-author">
+          <div class="avatar-placeholder" style="background:linear-gradient(135deg,#14b8a6,#06b6d4);width:36px;height:36px;font-size:14px;">D</div>
+          <div class="author-info">
+            <div class="author-name">David Wu</div>
+            <div class="author-meta">5h ago</div>
+          </div>
+        </div>
+        <p class="post-text">Street photography in Tokyo. The neon lights create such a cinematic vibe at night. Shot on Fujifilm X-T5.</p>
+        <div class="post-actions">
+          <span class="post-action">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            89
+          </span>
+          <span class="post-action">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            15
+          </span>
+          <span class="post-action">
+            <svg viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-bar">
+      <div class="tab-item">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span>
+      </div>
+      <div class="tab-item">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>Explore</span>
+      </div>
+      <div class="tab-item create-tab">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </div>
+      <div class="tab-item">
+        <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+        <span>Alerts</span>
+      </div>
+      <div class="tab-item">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Profile</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== POST DETAIL ==================== -->
+  <div class="phone-frame" id="screen-post-detail">
+    <div class="notch"></div>
+    <div class="status-bar">
+      <span class="time">9:41</span>
+      <div class="status-icons">
+        <svg viewBox="0 0 24 24"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3a4.24 4.24 0 00-6 0zm-4-4l2 2a7.07 7.07 0 0110 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M17 7H7V4h10m0-1H7a2 2 0 00-2 2v16a2 2 0 002 2h10a2 2 0 002-2V5a2 2 0 00-2-2z"/></svg>
+      </div>
+    </div>
+    <div class="screen-content" style="padding-bottom:100px;">
+      <div class="post-detail-header">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        <h1>Post</h1>
+      </div>
+
+      <div class="post-card" style="border-bottom:none;">
+        <div class="post-author">
+          <div class="avatar-placeholder" style="background:linear-gradient(135deg,#6366f1,#8b5cf6);">A</div>
+          <div class="author-info">
+            <div class="author-name">Alex Kim</div>
+            <div class="author-meta"><span class="hive-tag">Photography</span> &middot; 2h ago</div>
+          </div>
+        </div>
+        <p class="post-text">Golden hour at the coast today. Sometimes the best shots happen when you're not even trying.</p>
+        <div class="post-image" style="background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);height:220px;">
+          <span>[ Sunset Coast Photo ]</span>
+        </div>
+        <div class="post-actions" style="margin-bottom:16px;">
+          <span class="post-action liked">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            248
+          </span>
+          <span class="post-action">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            42
+          </span>
+          <span class="post-action">
+            <svg viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          </span>
+        </div>
+      </div>
+
+      <div style="padding:0 20px;margin-bottom:12px;font-size:14px;font-weight:700;color:#a3a3a3;">Comments (42)</div>
+
+      <div class="comment-section">
+        <div class="comment-item">
+          <div class="comment-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444);">M</div>
+          <div class="comment-content">
+            <span class="comment-author">Maya Chen</span>
+            <p class="comment-text">This is absolutely stunning! What lens did you use?</p>
+            <div class="comment-meta"><span>1h ago</span><span>♥ 12</span><span>Reply</span></div>
+          </div>
+        </div>
+        <div class="comment-item">
+          <div class="comment-avatar" style="background:linear-gradient(135deg,#10b981,#059669);">J</div>
+          <div class="comment-content">
+            <span class="comment-author">Jake Park</span>
+            <p class="comment-text">The colors in this are incredible. Golden hour never disappoints.</p>
+            <div class="comment-meta"><span>45m ago</span><span>♥ 8</span><span>Reply</span></div>
+          </div>
+        </div>
+        <div class="comment-item">
+          <div class="comment-avatar" style="background:linear-gradient(135deg,#ec4899,#f43f5e);">S</div>
+          <div class="comment-content">
+            <span class="comment-author">Sarah Lee</span>
+            <p class="comment-text">Where was this taken? The coastline looks familiar!</p>
+            <div class="comment-meta"><span>30m ago</span><span>♥ 3</span><span>Reply</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comment-input-bar">
+      <div class="avatar-placeholder" style="background:linear-gradient(135deg,#3b82f6,#6366f1);width:32px;height:32px;font-size:13px;flex-shrink:0;">Y</div>
+      <input class="comment-input" placeholder="Add a comment...">
+      <button class="comment-send">
+        <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== PROFILE ==================== -->
+  <div class="phone-frame" id="screen-profile">
+    <div class="notch"></div>
+    <div class="status-bar">
+      <span class="time">9:41</span>
+      <div class="status-icons">
+        <svg viewBox="0 0 24 24"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3a4.24 4.24 0 00-6 0zm-4-4l2 2a7.07 7.07 0 0110 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M17 7H7V4h10m0-1H7a2 2 0 00-2 2v16a2 2 0 002 2h10a2 2 0 002-2V5a2 2 0 00-2-2z"/></svg>
+      </div>
+    </div>
+    <div class="screen-content">
+      <div style="display:flex;justify-content:flex-end;padding:4px 20px 0;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a3a3a3" stroke-width="1.8" style="cursor:pointer;"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      </div>
+
+      <div class="profile-header" style="border-bottom:none;padding-top:8px;">
+        <div class="profile-avatar" style="background:linear-gradient(135deg,#3b82f6,#6366f1);">YO</div>
+        <h2>Your Name</h2>
+        <div class="profile-handle">@yourname</div>
+        <p class="profile-bio">Photography enthusiast, coffee lover, and part-time adventurer.</p>
+        <div class="profile-stats">
+          <div class="hive-stat"><div class="hive-stat-num">142</div><div class="hive-stat-label">Posts</div></div>
+          <div class="hive-stat"><div class="hive-stat-num">1.2K</div><div class="hive-stat-label">Followers</div></div>
+          <div class="hive-stat"><div class="hive-stat-num">348</div><div class="hive-stat-label">Following</div></div>
+        </div>
+        <button class="btn-edit-profile">Edit Profile</button>
+      </div>
+
+      <div class="profile-hives-row">
+        <span class="profile-hive-badge">📸 Photography</span>
+        <span class="profile-hive-badge">🍳 Cooking</span>
+        <span class="profile-hive-badge">✈️ Travel</span>
+        <span class="profile-hive-badge">📚 Book Club</span>
+      </div>
+
+      <div class="hive-tabs">
+        <div class="hive-tab active">Posts</div>
+        <div class="hive-tab">Liked</div>
+      </div>
+
+      <div class="post-card">
+        <div class="post-author">
+          <div class="avatar-placeholder" style="background:linear-gradient(135deg,#3b82f6,#6366f1);width:36px;height:36px;font-size:14px;">Y</div>
+          <div class="author-info">
+            <div class="author-name">You</div>
+            <div class="author-meta"><span class="hive-tag">Travel</span> &middot; 1d ago</div>
+          </div>
+        </div>
+        <p class="post-text">Kyoto in autumn is pure magic. Every corner is a painting. Can't wait to go back next year.</p>
+        <div class="post-image" style="background:linear-gradient(135deg,#4a1a00,#8b3a00,#cc5500);">
+          <span>[ Kyoto Autumn Photo ]</span>
+        </div>
+        <div class="post-actions">
+          <span class="post-action liked">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            89
+          </span>
+          <span class="post-action">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            14
+          </span>
+          <span class="post-action">
+            <svg viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-bar">
+      <div class="tab-item">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span>
+      </div>
+      <div class="tab-item">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>Explore</span>
+      </div>
+      <div class="tab-item create-tab">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </div>
+      <div class="tab-item">
+        <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+        <span>Alerts</span>
+      </div>
+      <div class="tab-item active">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Profile</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showScreen(name) {
+  document.querySelectorAll('.phone-frame').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.screen-nav button').forEach(el => el.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>
